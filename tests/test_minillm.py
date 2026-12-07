@@ -96,7 +96,7 @@ def test_rope_depends_only_on_relative_position():
     q, k = torch.randn(1, 1, 1, 8), torch.randn(1, 1, 1, 8)
 
     def score(i, j):
-        return (apply_rope(q, cos[i:i + 1], sin[i:i + 1]) * apply_rope(k, cos[j:j + 1], sin[j:j + 1])).sum()
+        return (apply_rope(q, cos[i:i + 1], sin[i:i + 1]) * apply_rope(k, cos[j:j + 1], sin[j:j + 1])).sum().item()
 
     assert score(10, 3) == pytest.approx(score(40, 33), abs=1e-5)
     assert score(10, 3) != pytest.approx(score(10, 9), abs=1e-3)
